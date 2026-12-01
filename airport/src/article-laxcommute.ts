@@ -1,6 +1,6 @@
 // "How I built a live LAX shuttle tracker". Technical details come from the LAXCommute repository
 // and its docs (README, HOSTING, PWA, LANGUAGE, SECURITY, BACKEND).
-import { pageShell } from './quick-view.ts';
+import { pageShell } from './pages.ts';
 
 const SITE = 'https://normanlinn.github.io/';
 const external = 'target="_blank" rel="noopener noreferrer"';
@@ -47,7 +47,7 @@ export function renderLaxArticle(): string {
   <div class="panel-links">
     <a class="button primary" href="https://employeeshuttlelax.com/" ${external}>Open LAXCommute ↗</a>
     <a class="button secondary" href="https://github.com/normanlinn/LAXCommute" ${external}>View the source</a>
-    <a class="button secondary" href="../../quick/">More of my work</a>
+    <a class="button secondary" href="../../">More of my work</a>
   </div>
 </article>`;
   return pageShell({

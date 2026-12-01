@@ -2,6 +2,8 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4180';
+// The 3D airport tour lives at /terminal.html; the home page at / is a plain page.
+const terminal = new URL('terminal.html', base + '/').href;
 const browser = await chromium.launch({
   headless: true,
   ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
@@ -12,7 +14,7 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.context().grantPermissions(['clipboard-write'], { origin: base });
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(terminal, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => window.terminalState?.ready);
   await page.waitForFunction(() => window.terminalState.aircraft.loaded);
   assert.equal(await page.evaluate(() => window.terminalState.aircraft.source), 'amvlab-a350');
@@ -145,7 +147,7 @@ try {
     });
     const motionErrors = [];
     moving.on('pageerror', error => motionErrors.push(error.message));
-    await moving.goto(base, { waitUntil: 'networkidle' });
+    await moving.goto(terminal, { waitUntil: 'networkidle' });
     await moving.waitForFunction(() => window.terminalState?.ready);
     await moving.waitForTimeout(600);
     await moving.mouse.wheel(0, 700);
@@ -180,7 +182,7 @@ try {
     { width: 360, height: 640 },
   ]) {
     const sized = await browser.newPage({ viewport, reducedMotion: 'reduce' });
-    await sized.goto(base, { waitUntil: 'networkidle' });
+    await sized.goto(terminal, { waitUntil: 'networkidle' });
     await sized.waitForFunction(() => window.terminalState?.ready);
     for (const id of ['arrival', 'projects', 'about', 'skills', 'lounge']) {
       await sized.evaluate(id => document.getElementById(id).scrollIntoView({ block: 'start' }), id);
@@ -211,24 +213,36 @@ try {
 
   // The Quick view and the article load without the 3D terminal, show every case study, and
   // every clip and poster they reference exists.
-  for (const path of ['quick/', 'notes/laxcommute/']) {
+  for (const path of ['', 'notes/laxcommute/']) {
     const plain = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     const plainErrors = [];
     plain.on('pageerror', error => plainErrors.push(error.message));
     const response = await plain.goto(new URL(path, base + '/').href, { waitUntil: 'networkidle' });
     assert.equal(response.status(), 200, `${path} did not load`);
-    if (path === 'quick/') {
-      assert.equal(await plain.locator('.case-study').count(), 4, 'Quick view should show four case studies');
+    if (path === '') {
+      assert.equal(await plain.locator('.case-study').count(), 4, 'Home page should show four case studies');
       for (const id of ['lax', 'yay', 'tea', 'calc'])
         assert.equal(
           await plain.locator(`#case-${id} .case-sections section`).count(),
           3,
           `Case study ${id} should have problem, build and hard-part sections`,
         );
-      assert.ok(await plain.locator('a[href^="mailto:"]').count(), 'Quick view has no email link');
+      assert.ok(await plain.locator('a[href^="mailto:"]').count(), 'Home page has no email link');
+      assert.equal(
+        await plain.locator('.bento a.tile-project').count(),
+        4,
+        'Home page should have four project tiles',
+      );
+      assert.equal(
+        (await plain.locator('a[href="terminal.html"]').count()) > 0,
+        true,
+        'Home page should link to the 3D tour',
+      );
     }
     const media = await plain.evaluate(() =>
-      [...document.querySelectorAll('video.case-clip')].flatMap(v => [v.src, v.poster]),
+      [...document.querySelectorAll('video')]
+        .flatMap(v => [v.src, v.poster])
+        .concat([...document.images].map(i => i.src)),
     );
     for (const url of media) {
       const status = await plain.evaluate(async url => (await fetch(url, { method: 'HEAD' })).status, url);
@@ -238,19 +252,39 @@ try {
     assert.deepEqual(plainErrors, [], `Errors on ${path}`);
     await plain.close();
   }
-  // The terminal links to the Quick view, inside the top bar, on desktop and phone.
+  // /quick/ (the old fast page) forwards to the home page.
+  const old = await browser.newPage();
+  await old.goto(new URL('quick/', base + '/').href, { waitUntil: 'networkidle' });
+  assert.equal(
+    new URL(old.url()).pathname,
+    new URL(base + '/').pathname,
+    '/quick/ should forward to the home page',
+  );
+  await old.close();
+
+  // The home page fits a phone without sideways scrolling.
+  const phone = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  await phone.goto(new URL(base + '/').href, { waitUntil: 'networkidle' });
+  assert.equal(
+    await phone.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+    false,
+    'Home page scrolls sideways on a phone',
+  );
+  await phone.close();
+
+  // The terminal links back to the home page, inside the top bar, on desktop and phone.
   for (const viewport of [
     { width: 1280, height: 800 },
     { width: 375, height: 812 },
   ]) {
     const linkCheck = await browser.newPage({ viewport, reducedMotion: 'reduce' });
-    await linkCheck.goto(base, { waitUntil: 'networkidle' });
-    const link = await linkCheck.locator('.topbar a[href="quick/"]').boundingBox();
+    await linkCheck.goto(terminal, { waitUntil: 'networkidle' });
+    const link = await linkCheck.locator('.topbar a[href="./"]').boundingBox();
     const bar = await linkCheck.locator('.topbar').boundingBox();
-    assert.ok(link, 'Quick view link missing');
+    assert.ok(link, 'Home link missing');
     assert.ok(
       link.y >= bar.y && link.y + link.height <= bar.y + bar.height,
-      `Quick view link outside the top bar at ${viewport.width}px`,
+      `Home link outside the top bar at ${viewport.width}px`,
     );
     await linkCheck.close();
   }
@@ -263,12 +297,12 @@ try {
       return original.call(this, type, ...args);
     };
   });
-  await fallback.goto(base, { waitUntil: 'networkidle' });
+  await fallback.goto(terminal, { waitUntil: 'networkidle' });
   await fallback.locator('#fallback-directory').click();
   await fallback.locator('#directory [data-directory="about"]').click();
   await fallback.locator('#detail').waitFor({ state: 'visible' });
   console.log(
-    'Passed: scroll-led camera, no walking controls, six destinations, project links, email copy, flights, pause, mobile layout, motion-on loads, cards clear of the bars at 4 sizes, Quick view and article with their clips, and WebGL fallback.',
+    'Passed: scroll-led camera, no walking controls, six destinations, project links, email copy, flights, pause, mobile layout, motion-on loads, cards clear of the bars at 4 sizes, home page, /quick/ redirect and article with their clips and images, and WebGL fallback.',
   );
 } finally {
   await browser.close();

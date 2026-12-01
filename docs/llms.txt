@@ -4,8 +4,8 @@
 
 He is open to remote or part-time web development work.
 
-- Portfolio (interactive 3D terminal): https://normanlinn.github.io/
-- Quick view (case studies, résumé and contact on one page): https://normanlinn.github.io/quick/
+- Portfolio home (case studies, résumé and contact): https://normanlinn.github.io/
+- Interactive 3D airport tour: https://normanlinn.github.io/terminal.html
 - Article: How I built a live LAX shuttle tracker: https://normanlinn.github.io/notes/laxcommute/
 - Email: mrzawlinnaing1001@gmail.com
 - GitHub: https://github.com/normanlinn
