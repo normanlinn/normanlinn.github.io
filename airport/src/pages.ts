@@ -75,13 +75,13 @@ export function pageShell(page: Page): string {
     <a class="nav-optional" href="${home}#work">Work</a>
     <a class="nav-optional" href="${page.root}notes/laxcommute/">Writing</a>
     <a class="nav-optional" href="${home}#contact">Contact</a>
-    <a class="nav-tour" href="${page.root}terminal.html">3D tour <span aria-hidden="true">↗</span></a>
+    <a class="nav-tour" href="${page.root}terminal/">3D tour <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 <main id="main">
 ${page.body}
 </main>
-<footer class="site-footer"><span>© 2026 Zaw Lin Naing · Los Angeles</span><span><a href="${page.root}terminal.html">Take the 3D airport tour</a> · <a href="${GITHUB}" ${external}>GitHub</a> · <a href="${LINKEDIN}" ${external}>LinkedIn</a></span></footer>
+<footer class="site-footer"><span>© 2026 Zaw Lin Naing · Los Angeles</span><span><a href="${page.root}terminal/">Take the 3D airport tour</a> · <a href="${GITHUB}" ${external}>GitHub</a> · <a href="${LINKEDIN}" ${external}>LinkedIn</a></span></footer>
 </body>
 </html>
 `;
@@ -166,7 +166,7 @@ export function renderHome(projects: Project[]): string {
   <h2 class="section-title" id="contact-title">Have a project in mind?</h2>
   <p>The quickest way to reach me is email. I usually reply within a day.</p>
   <p class="contact-email"><a href="mailto:${EMAIL}">${EMAIL}</a></p>
-  <div class="actions"><a class="btn btn-primary" href="mailto:${EMAIL}">Email me</a><a class="btn" href="terminal.html">Take the 3D airport tour</a></div>
+  <div class="actions"><a class="btn btn-primary" href="mailto:${EMAIL}">Email me</a><a class="btn" href="terminal/">Take the 3D airport tour</a></div>
 </section>`;
   return pageShell({
     path: '',
@@ -190,18 +190,22 @@ export function renderHome(projects: Project[]): string {
   });
 }
 
-/** /quick/ was the fast page before the home page replaced it; keep old links working. */
-export function renderQuickRedirect(): string {
+/**
+ * A page that forwards an old address (/quick/, /terminal.html) to its new one, so shared links
+ * keep working. `to` is relative to the old page.
+ */
+export function renderRedirect(to: string): string {
+  const target = to === '../' ? SITE : SITE + to;
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Zaw Lin Naing</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="${SITE}">
-<meta http-equiv="refresh" content="0; url=../">
+<link rel="canonical" href="${target}">
+<meta http-equiv="refresh" content="0; url=${to}">
 </head>
-<body><p><a href="../">Continue to Zaw Lin Naing’s portfolio</a></p></body>
+<body><p><a href="${to}">Continue to Zaw Lin Naing’s portfolio</a></p></body>
 </html>
 `;
 }

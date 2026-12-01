@@ -62,7 +62,7 @@ export function buildAirliner(maxAnisotropy: number) {
       }
   }
   const ready = new GLTFLoader()
-    .loadAsync('assets/a350-plain.glb')
+    .loadAsync('../assets/a350-plain.glb')
     .then(gltf => {
       gltf.scene.updateMatrixWorld(true);
       let source: THREE.Mesh | undefined;

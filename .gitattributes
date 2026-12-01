@@ -1,0 +1,9 @@
+# dist/ and docs/ are build output (docs/ is what GitHub Pages serves). Mark them as generated so
+# GitHub's language bar reflects the TypeScript source in airport/src, and diffs collapse them.
+dist/** linguist-generated=true
+docs/** linguist-generated=true
+airport/dist/** linguist-generated=true
+# Hand-written markup and styles are supporting files; count the app by its TypeScript.
+airport/*.html linguist-detectable=false
+airport/*.css linguist-detectable=false
+*.mjs linguist-detectable=false

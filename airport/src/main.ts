@@ -541,7 +541,7 @@ function initTerminal() {
     );
     screen.position.set(0, 2.55, 0.12);
     group.add(screen);
-    textureLoader.load('assets/' + p.image, texture => {
+    textureLoader.load('../assets/' + p.image, texture => {
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
       (screen.material as THREE.MeshBasicMaterial).map = texture;
@@ -780,11 +780,11 @@ function initTerminal() {
     const container = $('#detail-content');
     const p = projectById[id as ProjectId];
     if (p) {
-      container.innerHTML = caseStudyMarkup(p, 'assets/');
+      container.innerHTML = caseStudyMarkup(p, '../assets/');
       playClips(container, reduced.matches);
     } else if (id === 'about') {
       container.innerHTML =
-        '<span class="gate-tag subtle">DEVELOPER PASS</span><div class="about-panel"><img src="assets/zaw-id-upright.webp" alt="Zaw Lin Naing"><div><h2>Hi, I’m Zaw Lin.</h2><p>A software developer based in Los Angeles, studying at El Camino College. Before writing code, I worked in aviation customer service at LAX. That experience led to LAXCommute, my first app.</p><p>I enjoy turning complex problems into simple, enjoyable experiences, with readable code and thoughtful interfaces.</p><div class="panel-links"><a class="button primary" href="assets/zaw-lin-naing-resume.pdf" target="_blank" rel="noopener">Read my résumé</a><a class="button secondary" href="https://github.com/normanlinn" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></div>';
+        '<span class="gate-tag subtle">DEVELOPER PASS</span><div class="about-panel"><img src="../assets/zaw-id-upright.webp" alt="Zaw Lin Naing"><div><h2>Hi, I’m Zaw Lin.</h2><p>A software developer based in Los Angeles, studying at El Camino College. Before writing code, I worked in aviation customer service at LAX. That experience led to LAXCommute, my first app.</p><p>I enjoy turning complex problems into simple, enjoyable experiences, with readable code and thoughtful interfaces.</p><div class="panel-links"><a class="button primary" href="../assets/zaw-lin-naing-resume.pdf" target="_blank" rel="noopener">Read my résumé</a><a class="button secondary" href="https://github.com/normanlinn" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></div>';
     } else if (id === 'skills') {
       container.innerHTML =
         '<span class="gate-tag subtle">DEVELOPER DESK</span><h2>Tools for the next idea.</h2><p>From a first sketch to a working product. These are some of the tools I use to build for the web.</p><div class="skills-list">' +
@@ -809,7 +809,7 @@ function initTerminal() {
       container.innerHTML =
         '<span class="gate-tag dark">FIRST CLASS LOUNGE</span><h2>Your next project starts here.</h2><p>I’m open to remote or part-time web development work. Have something in mind? Let’s talk.</p>' +
         boardingPassMarkup() +
-        '<div class="copy-row"><a href="mailto:mrzawlinnaing1001@gmail.com">mrzawlinnaing1001@gmail.com</a><button id="copy-email">Copy email</button></div><p class="copy-status" id="copy-status" role="status"></p><div class="lounge-links"><a href="https://www.linkedin.com/in/zawlinnaing" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/normanlinn" target="_blank" rel="noopener noreferrer">GitHub</a><a href="assets/zaw-lin-naing-resume.pdf" target="_blank" rel="noopener">Résumé</a></div>';
+        '<div class="copy-row"><a href="mailto:mrzawlinnaing1001@gmail.com">mrzawlinnaing1001@gmail.com</a><button id="copy-email">Copy email</button></div><p class="copy-status" id="copy-status" role="status"></p><div class="lounge-links"><a href="https://www.linkedin.com/in/zawlinnaing" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/normanlinn" target="_blank" rel="noopener noreferrer">GitHub</a><a href="../assets/zaw-lin-naing-resume.pdf" target="_blank" rel="noopener">Résumé</a></div>';
       mountBoardingPass(container);
       $('#copy-email').addEventListener('click', async () => {
         try {

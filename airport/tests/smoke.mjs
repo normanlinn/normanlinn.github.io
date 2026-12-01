@@ -2,8 +2,8 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4180';
-// The 3D airport tour lives at /terminal.html; the home page at / is a plain page.
-const terminal = new URL('terminal.html', base + '/').href;
+// The 3D airport tour lives at /terminal/; the home page at / is a plain page.
+const terminal = new URL('terminal/', base + '/').href;
 const browser = await chromium.launch({
   headless: true,
   ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
@@ -234,7 +234,7 @@ try {
         'Home page should have four project tiles',
       );
       assert.equal(
-        (await plain.locator('a[href="terminal.html"]').count()) > 0,
+        (await plain.locator('a[href="terminal/"]').count()) > 0,
         true,
         'Home page should link to the 3D tour',
       );
@@ -252,15 +252,20 @@ try {
     assert.deepEqual(plainErrors, [], `Errors on ${path}`);
     await plain.close();
   }
-  // /quick/ (the old fast page) forwards to the home page.
-  const old = await browser.newPage();
-  await old.goto(new URL('quick/', base + '/').href, { waitUntil: 'networkidle' });
-  assert.equal(
-    new URL(old.url()).pathname,
-    new URL(base + '/').pathname,
-    '/quick/ should forward to the home page',
-  );
-  await old.close();
+  // Old addresses forward to their new pages: /quick/ to the home page, /terminal.html to the tour.
+  for (const [from, to] of [
+    ['quick/', ''],
+    ['terminal.html', 'terminal/'],
+  ]) {
+    const old = await browser.newPage();
+    await old.goto(new URL(from, base + '/').href, { waitUntil: 'networkidle' });
+    assert.equal(
+      new URL(old.url()).pathname,
+      new URL(to, base + '/').pathname,
+      `/${from} should forward to /${to}`,
+    );
+    await old.close();
+  }
 
   // The home page fits a phone without sideways scrolling.
   const phone = await browser.newPage({ viewport: { width: 375, height: 812 } });
@@ -279,7 +284,7 @@ try {
   ]) {
     const linkCheck = await browser.newPage({ viewport, reducedMotion: 'reduce' });
     await linkCheck.goto(terminal, { waitUntil: 'networkidle' });
-    const link = await linkCheck.locator('.topbar a[href="./"]').boundingBox();
+    const link = await linkCheck.locator('.topbar a[href="../"]').boundingBox();
     const bar = await linkCheck.locator('.topbar').boundingBox();
     assert.ok(link, 'Home link missing');
     assert.ok(

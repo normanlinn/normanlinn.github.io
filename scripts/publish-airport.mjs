@@ -14,7 +14,7 @@ const hashOf = async path =>
 // never pair new HTML with an old cached stylesheet or script.
 const pages = [
   { html: 'index.html', files: ['home.css', 'home.js'] },
-  { html: 'terminal.html', files: ['site.css', 'terminal.js'] },
+  { html: 'terminal/index.html', files: ['site.css', 'terminal.js'] },
   {
     html: 'notes/laxcommute/index.html',
     files: ['../../home.css', '../../home.js'],

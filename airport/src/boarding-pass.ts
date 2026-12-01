@@ -35,7 +35,7 @@ export function mountBoardingPass(container: HTMLElement) {
         .querySelectorAll<HTMLButtonElement>('[data-qr]')
         .forEach(b => b.setAttribute('aria-pressed', String(b === button)));
       const image = container.querySelector<HTMLImageElement>('.pass-qr')!;
-      image.src = 'assets/' + choice.image;
+      image.src = '../assets/' + choice.image;
       image.alt = choice.alt;
       const link = container.querySelector<HTMLAnchorElement>('.qr-link')!,
         caption = container.querySelector<HTMLAnchorElement>('.qr-caption')!;
