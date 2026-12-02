@@ -13,7 +13,7 @@ const hashOf = async path =>
 // Each page, and the files it links to (relative to the page) that get a content hash, so browsers
 // never pair new HTML with an old cached stylesheet or script.
 const pages = [
-  { html: 'index.html', files: ['home.css', 'home.js'] },
+  { html: 'index.html', files: ['board.css', 'board.js'] },
   { html: 'terminal/index.html', files: ['site.css', 'terminal.js'] },
   {
     html: 'notes/laxcommute/index.html',
