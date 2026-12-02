@@ -17,10 +17,13 @@ await mkdir('dist/notes/laxcommute', { recursive: true });
 const bundle = { bundle: true, minify: true, format: 'iife', target: 'es2022' };
 await build({ ...bundle, entryPoints: ['src/main.ts'], outfile: 'dist/terminal/terminal.js' });
 await build({ ...bundle, entryPoints: ['src/home.ts'], outfile: 'dist/home.js' });
+await build({ ...bundle, entryPoints: ['src/board.ts'], outfile: 'dist/board.js' });
 
 const caseStudyCss = await readFile('case-study.css', 'utf8');
 await writeFile('dist/terminal/site.css', (await readFile('site.css', 'utf8')) + '\n' + caseStudyCss);
+// home.css styles the articles; board.css styles the departures-board home page.
 await copyFile('home.css', 'dist/home.css');
+await copyFile('board.css', 'dist/board.css');
 
 // The home page is generated; the 3D airport tour keeps its hand-written HTML at /terminal/.
 await writeFile('dist/index.html', renderHome(projects));

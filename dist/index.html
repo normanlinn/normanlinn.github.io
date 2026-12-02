@@ -21,95 +21,315 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css?v=3632b6c603">
+<link rel="preload" href="assets/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="board.css?v=287f138ff9">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://normanlinn.github.io/#person","name":"Zaw Lin Naing","alternateName":"Norman Linn","jobTitle":"Software developer","url":"https://normanlinn.github.io/","email":"mailto:mrzawlinnaing1001@gmail.com","image":"https://normanlinn.github.io/assets/zaw-id-upright.webp","homeLocation":{"@type":"Place","name":"Los Angeles, California"},"affiliation":{"@type":"CollegeOrUniversity","name":"El Camino College"},"knowsAbout":["TypeScript","JavaScript","React","Next.js","Three.js","HTML & CSS","Framer Motion","Supabase","Cloudflare Workers","Git & GitHub","Figma","Accessibility"],"sameAs":["https://github.com/normanlinn","https://www.linkedin.com/in/zawlinnaing"],"workExample":[{"@type":"CreativeWork","name":"LAXCommute","url":"https://employeeshuttlelax.com/","description":"A free, installable app for checking LAX employee shuttle arrivals."},{"@type":"CreativeWork","name":"Yay Kyaw Nights","url":"https://yaykyawfair.vercel.app/","description":"A walkable 3D night fair inspired by Yangon’s Yay Kyaw."},{"@type":"CreativeWork","name":"Burman Tea","url":"https://burmantea.vercel.app/","description":"A storefront and staff workspace for a Burmese tea shop in Westwood, Los Angeles."},{"@type":"CreativeWork","name":"Derivatives Field Guide","url":"https://normanlinn.github.io/calculus-study-site/","description":"An interactive calculus study site that grew with my Math 190 class."}]},{"@type":"ProfilePage","url":"https://normanlinn.github.io/","name":"Zaw Lin Naing · Software developer","mainEntity":{"@id":"https://normanlinn.github.io/#person"}}]}</script>
-<script src="home.js?v=8931b4211c" defer></script>
+<script src="board.js?v=9dedc76833" defer></script>
 </head>
 <body>
+
+<div class="progress" aria-hidden="true"><span></span><svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+<div class="runway" aria-hidden="true"></div>
 <div class="spotlight" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <a class="logo" href="./" aria-label="Zaw Lin Naing, home">zaw<span>.</span></a>
-  <nav class="pill-nav" aria-label="Pages">
-    <a class="nav-optional" href="./#work">Work</a>
-    <a class="nav-optional" href="notes/laxcommute/">Writing</a>
-    <a class="nav-optional" href="./#contact">Contact</a>
-    <a class="nav-tour" href="terminal/">3D tour <span aria-hidden="true">↗</span></a>
-  </nav>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="./" aria-label="Zaw Lin Naing, home">zaw<span>.</span> <b>LAX</b></a>
+    <p class="clock" aria-label="Local time in Los Angeles">Los Angeles <time id="clock">--:--</time></p>
+    <nav aria-label="Pages">
+      <a href="#work" data-spy>Work</a>
+      <a class="nav-optional" href="#about" data-spy>About</a>
+      <a class="nav-optional" href="notes/laxcommute/">Writing</a>
+      <a href="terminal/">3D tour <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#contact" data-spy>Contact</a>
+    </nav>
+  </div>
 </header>
+
 <main id="main">
-
-<section class="hero" aria-labelledby="intro">
-  <div class="hero-me">
-    <img class="avatar" src="assets/zaw-id-upright.webp" alt="Zaw Lin Naing" width="650" height="589">
-    <p class="available"><span aria-hidden="true"></span>Available for remote or part-time work</p>
+<section class="wrap hero" aria-labelledby="intro">
+  <p class="status"><img src="assets/zaw-id-upright.webp" alt="" width="650" height="589"><span class="dot" aria-hidden="true"></span>Now boarding · open to remote &amp; part-time work</p>
+  <h1 id="intro" class="board" aria-label="I build web apps people actually use.">
+    <span class="board-row" data-text="I BUILD WEB APPS" aria-hidden="true">I build web apps</span>
+    <span class="board-row accent" data-text="PEOPLE ACTUALLY" aria-hidden="true">people actually</span>
+    <span class="board-row accent" data-text="USE." aria-hidden="true">use.</span>
+  </h1>
+  <div class="hero-sub">
+    <p class="lede">I’m <strong>Zaw Lin Naing</strong>, a TypeScript developer in Los Angeles. I used to help travellers at <strong>LAX</strong>; now I build things for them, from a live shuttle tracker to a multiplayer <em>3D night fair</em>.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:mrzawlinnaing1001@gmail.com">Email me <span aria-hidden="true">→</span></a>
+      <a class="btn" href="assets/zaw-lin-naing-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <a class="btn" href="https://github.com/normanlinn" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/zawlinnaing" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
   </div>
-  <h1 id="intro">I build web apps <span>people actually use.</span></h1>
-  <p class="lead">I’m Zaw Lin Naing, a TypeScript developer in Los Angeles. I used to help travellers at LAX; now I build things for them, from a live shuttle tracker to a multiplayer 3D night fair.</p>
-  <div class="actions">
-    <a class="btn btn-primary" href="mailto:mrzawlinnaing1001@gmail.com">Email me</a>
-    <a class="btn" href="assets/zaw-lin-naing-resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    <a class="btn" href="https://github.com/normanlinn" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a class="btn" href="https://www.linkedin.com/in/zawlinnaing" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  <dl class="stats">
+    <div><dt>Apps shipped &amp; live</dt><dd data-count="4">4</dd></div>
+    <div><dt>Tests on LAXCommute</dt><dd data-count="192">192</dd></div>
+    <div><dt>Languages supported</dt><dd data-count="3">3</dd></div>
+    <div><dt>Players per 3D fair</dt><dd data-count="12">12</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" id="work" aria-labelledby="work-title">
+  <p class="eyebrow">Selected work</p>
+  <h2 id="work-title">Departures. <em>Pick a gate.</em></h2>
+  <div class="departures reveal">
+    <div class="dep-top"><p class="dep-title"><svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg> Departures</p><p class="dep-date" id="board-date">Terminal Zaw</p></div>
+    <div class="dep-head" aria-hidden="true"><span>Time</span><span>Flight</span><span>Destination</span><span>Gate</span><span>Status</span><span></span></div>
+    
+      <a class="dep-row" href="#case-lax" data-clip="assets/clip-lax.mp4">
+        <span class="dep-time">09:42</span>
+        <span class="dep-flight">LAXCommute<small>ZL 042 · Web app · PWA</small></span>
+        <span class="dep-dest">Live shuttle arrivals for LAX staff</span>
+        <span class="dep-gate">E42</span>
+        <span class="dep-status"><span class="badge live">Live</span></span>
+        <span class="dep-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="dep-row" href="#case-yay" data-clip="assets/clip-yay.mp4">
+        <span class="dep-time">21:15</span>
+        <span class="dep-flight">Yay Kyaw Nights<small>ZL 043 · 3D browser game · Multiplayer</small></span>
+        <span class="dep-dest">A Yangon night fair in your browser</span>
+        <span class="dep-gate">E43</span>
+        <span class="dep-status"><span class="badge live">Live</span></span>
+        <span class="dep-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="dep-row" href="#case-tea" data-clip="assets/clip-tea.mp4">
+        <span class="dep-time">11:30</span>
+        <span class="dep-flight">Burman Tea<small>ZL 044 · Shop website · Ordering and staff tools</small></span>
+        <span class="dep-dest">A Westwood tea shop, online</span>
+        <span class="dep-gate">E44</span>
+        <span class="dep-status"><span class="badge live">Live</span></span>
+        <span class="dep-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="dep-row" href="#case-calc" data-clip="assets/clip-calc.mp4">
+        <span class="dep-time">14:05</span>
+        <span class="dep-flight">Derivatives Field Guide<small>ZL 045 · Learning tool · Next.js</small></span>
+        <span class="dep-dest">Math 190, made draggable</span>
+        <span class="dep-gate">E45</span>
+        <span class="dep-status"><span class="badge live">Live</span></span>
+        <span class="dep-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="dep-row dep-open" href="#contact">
+        <span class="dep-time">--:--</span>
+        <span class="dep-flight">Your project<small>ZL 046 · To be scheduled</small></span>
+        <span class="dep-dest">Wherever you need to go</span>
+        <span class="dep-gate">E46</span>
+        <span class="dep-status"><span class="badge">Boarding</span></span>
+        <span class="dep-arrow" aria-hidden="true">→</span>
+      </a>
   </div>
 </section>
 
-<section class="bento" id="work" aria-label="Selected work">
+<section class="wrap passes" aria-label="Case studies">
   
-    <a class="tile tile-project tile-lax reveal" href="#case-lax">
-      <video class="tile-clip" src="assets/clip-lax.mp4" poster="assets/work-lax-desktop.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <span class="tile-arrow" aria-hidden="true">→</span>
-      <span class="tile-caption"><strong>LAXCommute</strong><span>Web app · PWA</span></span>
-    </a>
-  
-    <a class="tile tile-project tile-yay reveal" href="#case-yay">
-      <video class="tile-clip" src="assets/clip-yay.mp4" poster="assets/work-yaykyaw-desktop.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <span class="tile-arrow" aria-hidden="true">→</span>
-      <span class="tile-caption"><strong>Yay Kyaw Nights</strong><span>3D browser game · Multiplayer</span></span>
-    </a>
-  <a class="tile tile-place reveal" href="#about"><img class="tile-photo" src="assets/zaw-id-upright.webp" alt="" width="650" height="589" loading="lazy"><span class="tile-me"><span class="tile-label">Hi, I’m Zaw</span><span class="tile-big">Los Angeles</span></span></a>
-  
-    <a class="tile tile-project tile-tea reveal" href="#case-tea">
-      <video class="tile-clip" src="assets/clip-tea.mp4" poster="assets/work-tea-desktop.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <span class="tile-arrow" aria-hidden="true">→</span>
-      <span class="tile-caption"><strong>Burman Tea</strong><span>Shop website · Ordering and staff tools</span></span>
-    </a>
-  
-    <a class="tile tile-project tile-calc reveal" href="#case-calc">
-      <video class="tile-clip" src="assets/clip-calc.mp4" poster="assets/work-calc-desktop.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <span class="tile-arrow" aria-hidden="true">→</span>
-      <span class="tile-caption"><strong>Derivatives Field Guide</strong><span>Learning tool · Next.js</span></span>
-    </a>
-  <div class="tile tile-stack reveal"><span class="tile-label">Toolkit</span>
-    <div class="marquee"><ul><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>Three.js</li><li>HTML & CSS</li><li>Framer Motion</li><li>Supabase</li><li>Cloudflare Workers</li><li>Git & GitHub</li><li>Figma</li><li>Accessibility</li></ul><ul aria-hidden="true"><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>Three.js</li><li>HTML & CSS</li><li>Framer Motion</li><li>Supabase</li><li>Cloudflare Workers</li><li>Git & GitHub</li><li>Figma</li><li>Accessibility</li></ul></div></div>
-  <a class="tile tile-writing reveal" href="notes/laxcommute/"><span class="tile-label">Writing</span><span class="tile-mid">How I built a live LAX shuttle tracker →</span></a>
-  <a class="tile tile-mail reveal" href="mailto:mrzawlinnaing1001@gmail.com"><span class="tile-label">Say hi</span><span class="tile-big">Email →</span></a>
+  <article class="pass reveal" id="case-lax" aria-labelledby="case-lax-title">
+    <div class="pass-main">
+      <div class="pass-top">
+        <div>
+          <h3 id="case-lax-title">LAXCommute</h3>
+          <p class="pass-kind">Web app · PWA</p>
+        </div>
+        <div class="route" aria-hidden="true">
+          <span><b>LOT</b>Employee</span><i></i><svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i><span><b>TBIT</b>Terminals</span>
+        </div>
+      </div>
+      <p class="pass-summary">A free, installable app for checking LAX employee shuttle arrivals.</p>
+      <div class="pass-media">
+        <video class="pass-clip" src="assets/clip-lax.mp4" poster="assets/work-lax-desktop.jpg" muted loop playsinline preload="none" aria-label="LAXCommute in use"></video>
+      </div>
+      <div class="pass-tabs" data-tabs>
+        <div class="tablist" role="tablist" aria-label="LAXCommute case study" hidden>
+          <button type="button" role="tab" id="tab-lax-0" aria-controls="panel-lax-0">The problem</button><button type="button" role="tab" id="tab-lax-1" aria-controls="panel-lax-1">What I built</button><button type="button" role="tab" id="tab-lax-2" aria-controls="panel-lax-2">The hard part</button>
+        </div>
+        <section class="pass-panel" role="tabpanel" id="panel-lax-0" aria-labelledby="tab-lax-0"><h4>The problem</h4><p>Getting from an employee parking lot to a terminal at LAX means waiting for a shuttle you cannot see. I worked at LAX, so I wanted live arrivals on my phone, in the languages my coworkers speak.</p></section>
+        <section class="pass-panel" role="tabpanel" id="panel-lax-1" aria-labelledby="tab-lax-1"><h4>What I built</h4><p>A phone-first React and TypeScript app with live bus positions and arrival predictions for the South, East and West lots, a saved commute, and directions in Apple or Google Maps, in English, Spanish and Burmese. It installs as a PWA and a Cloudflare Worker serves the shuttle feed from the same origin as the app.</p></section>
+        <section class="pass-panel" role="tabpanel" id="panel-lax-2" aria-labelledby="tab-lax-2"><h4>The hard part</h4><p>Saving a commute safely. A slow network response must never overwrite a newer save, and signing out mid-load must never show another account’s settings. I covered those races with tests and verified the database rules so one account can never read or change another’s row.</p></section>
+      </div>
+    </div>
+    <aside class="pass-stub" aria-label="LAXCommute details">
+      <div class="field"><span>Gate · Seat</span><b class="gate-seat">E42 · 1A</b></div>
+      <div class="field"><span>Highlights</span><ul><li>192 automated tests across 37 files</li><li>English, Spanish and Burmese</li><li>Works offline, with saved data clearly labelled</li><li>104 commits since September 2026</li></ul></div>
+      <div class="field"><span>Built with</span><ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Leaflet</li><li>MapLibre</li><li>Supabase</li><li>Cloudflare Workers</li></ul></div>
+      <div class="stub-links">
+        <a class="stub-go" href="https://employeeshuttlelax.com/" target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/normanlinn/LAXCommute" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+      </div>
+      <span class="barcode" aria-hidden="true"></span>
+    </aside>
+  </article>
+
+  <article class="pass reveal" id="case-yay" aria-labelledby="case-yay-title">
+    <div class="pass-main">
+      <div class="pass-top">
+        <div>
+          <h3 id="case-yay-title">Yay Kyaw Nights</h3>
+          <p class="pass-kind">3D browser game · Multiplayer</p>
+        </div>
+        <div class="route" aria-hidden="true">
+          <span><b>LAX</b>Los Angeles</span><i></i><svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i><span><b>RGN</b>Yangon</span>
+        </div>
+      </div>
+      <p class="pass-summary">A walkable 3D night fair inspired by Yangon’s Yay Kyaw.</p>
+      <div class="pass-media">
+        <video class="pass-clip" src="assets/clip-yay.mp4" poster="assets/work-yaykyaw-desktop.jpg" muted loop playsinline preload="none" aria-label="Yay Kyaw Nights in use"></video>
+      </div>
+      <div class="pass-tabs" data-tabs>
+        <div class="tablist" role="tablist" aria-label="Yay Kyaw Nights case study" hidden>
+          <button type="button" role="tab" id="tab-yay-0" aria-controls="panel-yay-0">The problem</button><button type="button" role="tab" id="tab-yay-1" aria-controls="panel-yay-1">What I built</button><button type="button" role="tab" id="tab-yay-2" aria-controls="panel-yay-2">The hard part</button>
+        </div>
+        <section class="pass-panel" role="tabpanel" id="panel-yay-0" aria-labelledby="tab-yay-0"><h4>The problem</h4><p>Yangon’s night fairs are lanterns, snack carts, rides and crowds of families. I wanted to put that feeling in a browser, so anyone can walk through it from anywhere.</p></section>
+        <section class="pass-panel" role="tabpanel" id="panel-yay-1" aria-labelledby="tab-yay-1"><h4>What I built</h4><p>A Three.js world with fourteen zones and first-person rides, a character creator with Myanmar outfits, a crowd that speaks Burmese, and music and fireworks synthesised with the Web Audio API. Thadingyut wishes are shared through a small Vercel API backed by Upstash Redis.</p></section>
+        <section class="pass-panel" role="tabpanel" id="panel-yay-2" aria-labelledby="tab-yay-2"><h4>The hard part</h4><p>Multiplayer without a game server. Players connect browser to browser over WebRTC with PeerJS. One player relays positions and chat for the fair, and if they leave, another takes over within a few seconds.</p></section>
+      </div>
+    </div>
+    <aside class="pass-stub" aria-label="Yay Kyaw Nights details">
+      <div class="field"><span>Gate · Seat</span><b class="gate-seat">E43 · 2C</b></div>
+      <div class="field"><span>Highlights</span><ul><li>14 zones, with rides from the Ferris wheel to a mini train</li><li>Up to 12 players share a public fair</li><li>Every sound is synthesised: no audio files</li></ul></div>
+      <div class="field"><span>Built with</span><ul class="chips"><li>TypeScript</li><li>Three.js</li><li>WebRTC (PeerJS)</li><li>Web Audio API</li><li>Upstash Redis</li><li>Vercel</li></ul></div>
+      <div class="stub-links">
+        <a class="stub-go" href="https://yaykyawfair.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/normanlinn/yaykyawfair" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+      </div>
+      <span class="barcode" aria-hidden="true"></span>
+    </aside>
+  </article>
+
+  <article class="pass reveal" id="case-tea" aria-labelledby="case-tea-title">
+    <div class="pass-main">
+      <div class="pass-top">
+        <div>
+          <h3 id="case-tea-title">Burman Tea</h3>
+          <p class="pass-kind">Shop website · Ordering and staff tools</p>
+        </div>
+        <div class="route" aria-hidden="true">
+          <span><b>CART</b>Customer</span><i></i><svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i><span><b>WWD</b>Westwood</span>
+        </div>
+      </div>
+      <p class="pass-summary">A storefront and staff workspace for a Burmese tea shop in Westwood, Los Angeles.</p>
+      <div class="pass-media">
+        <video class="pass-clip" src="assets/clip-tea.mp4" poster="assets/work-tea-desktop.jpg" muted loop playsinline preload="none" aria-label="Burman Tea in use"></video>
+      </div>
+      <div class="pass-tabs" data-tabs>
+        <div class="tablist" role="tablist" aria-label="Burman Tea case study" hidden>
+          <button type="button" role="tab" id="tab-tea-0" aria-controls="panel-tea-0">The problem</button><button type="button" role="tab" id="tab-tea-1" aria-controls="panel-tea-1">What I built</button><button type="button" role="tab" id="tab-tea-2" aria-controls="panel-tea-2">The hard part</button>
+        </div>
+        <section class="pass-panel" role="tabpanel" id="panel-tea-0" aria-labelledby="tab-tea-0"><h4>The problem</h4><p>A Burmese milk tea and matcha shop needed a website that works for customers and for the people behind the counter, in English and Burmese.</p></section>
+        <section class="pass-panel" role="tabpanel" id="panel-tea-1" aria-labelledby="tab-tea-1"><h4>What I built</h4><p>A mobile-first Next.js storefront with the menu, pickup hours, directions and a bag-and-checkout flow, plus a staff workspace where the owner manages orders, the menu, photos, promotions and staff roles.</p></section>
+        <section class="pass-panel" role="tabpanel" id="panel-tea-2" aria-labelledby="tab-tea-2"><h4>The hard part</h4><p>Trust. Prices are calculated on the server from the current menu, so nobody can change a price in the browser, and every staff request is checked against that person’s role on the server, backed by row-level security in the database.</p></section>
+      </div>
+    </div>
+    <aside class="pass-stub" aria-label="Burman Tea details">
+      <div class="field"><span>Gate · Seat</span><b class="gate-seat">E44 · 3F</b></div>
+      <div class="field"><span>Highlights</span><ul><li>Owner, manager and staff roles, checked on the server</li><li>English and Burmese</li><li>Card payments built and ready to switch on</li></ul></div>
+      <div class="field"><span>Built with</span><ul class="chips"><li>Next.js</li><li>TypeScript</li><li>React</li><li>Supabase</li><li>Stripe</li><li>Framer Motion</li></ul></div>
+      <div class="stub-links">
+        <a class="stub-go" href="https://burmantea.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">↗</span></a>
+        
+      </div>
+      <span class="barcode" aria-hidden="true"></span>
+    </aside>
+  </article>
+
+  <article class="pass reveal" id="case-calc" aria-labelledby="case-calc-title">
+    <div class="pass-main">
+      <div class="pass-top">
+        <div>
+          <h3 id="case-calc-title">Derivatives Field Guide</h3>
+          <p class="pass-kind">Learning tool · Next.js</p>
+        </div>
+        <div class="route" aria-hidden="true">
+          <span><b>§2.8</b>Start</span><i></i><svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i><span><b>§5.5</b>Final</span>
+        </div>
+      </div>
+      <p class="pass-summary">An interactive calculus study site that grew with my Math 190 class.</p>
+      <div class="pass-media">
+        <video class="pass-clip" src="assets/clip-calc.mp4" poster="assets/work-calc-desktop.jpg" muted loop playsinline preload="none" aria-label="Derivatives Field Guide in use"></video>
+      </div>
+      <div class="pass-tabs" data-tabs>
+        <div class="tablist" role="tablist" aria-label="Derivatives Field Guide case study" hidden>
+          <button type="button" role="tab" id="tab-calc-0" aria-controls="panel-calc-0">The problem</button><button type="button" role="tab" id="tab-calc-1" aria-controls="panel-calc-1">What I built</button><button type="button" role="tab" id="tab-calc-2" aria-controls="panel-calc-2">The hard part</button>
+        </div>
+        <section class="pass-panel" role="tabpanel" id="panel-calc-0" aria-labelledby="tab-calc-0"><h4>The problem</h4><p>Math 190 moves fast: derivative rules, curve sketching, optimisation and integrals in one semester. I wanted one place to see why each rule works, and to practise before every quiz.</p></section>
+        <section class="pass-panel" role="tabpanel" id="panel-calc-1" aria-labelledby="tab-calc-1"><h4>What I built</h4><p>A static Next.js site that grew with the course. Each textbook section has the idea, a graph you can drag, worked examples and practice with hints and full solutions, alongside practice quizzes, a practice final and a cheat sheet. Math is rendered at build time with KaTeX, and optional sign-in syncs progress across devices.</p></section>
+        <section class="pass-panel" role="tabpanel" id="panel-calc-2" aria-labelledby="tab-calc-2"><h4>The hard part</h4><p>Making the math work on a phone: keeping wide equations from pushing the page sideways, and making the canvas graphs follow a finger as well as a mouse while staying sharp on high-density screens.</p></section>
+      </div>
+    </div>
+    <aside class="pass-stub" aria-label="Derivatives Field Guide details">
+      <div class="field"><span>Gate · Seat</span><b class="gate-seat">E45 · 4B</b></div>
+      <div class="field"><span>Highlights</span><ul><li>23 textbook sections, from §2.8 to §5.5</li><li>Practice quizzes for Quizzes 3–5 and a practice final</li><li>Progress syncs across devices with optional sign-in</li></ul></div>
+      <div class="field"><span>Built with</span><ul class="chips"><li>Next.js</li><li>TypeScript</li><li>React</li><li>KaTeX</li><li>Motion</li><li>Firebase</li></ul></div>
+      <div class="stub-links">
+        <a class="stub-go" href="https://normanlinn.github.io/calculus-study-site/" target="_blank" rel="noopener noreferrer">Visit live site <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/normanlinn/calculus-study-site" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+      </div>
+      <span class="barcode" aria-hidden="true"></span>
+    </aside>
+  </article>
 </section>
 
-<section class="cases" aria-labelledby="cases-title">
-  <h2 class="section-title reveal" id="cases-title">Selected work</h2>
-  <article class="case-study reveal" id="case-lax"><span class="gate-tag">GATE E42</span><h3>LAXCommute</h3><p class="panel-kind">Web app · PWA</p><p class="case-summary">A free, installable app for checking LAX employee shuttle arrivals.</p><figure class="case-media"><video class="project-preview case-clip" src="assets/clip-lax.mp4" poster="assets/work-lax-desktop.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="LAXCommute: a short silent recording of the live site"></video></figure><div class="case-sections"><section><h4>The problem</h4><p>Getting from an employee parking lot to a terminal at LAX means waiting for a shuttle you cannot see. I worked at LAX, so I wanted live arrivals on my phone, in the languages my coworkers speak.</p></section><section><h4>What I built</h4><p>A phone-first React and TypeScript app with live bus positions and arrival predictions for the South, East and West lots, a saved commute, and directions in Apple or Google Maps, in English, Spanish and Burmese. It installs as a PWA and a Cloudflare Worker serves the shuttle feed from the same origin as the app.</p></section><section><h4>The hard part</h4><p>Saving a commute safely. A slow network response must never overwrite a newer save, and signing out mid-load must never show another account’s settings. I covered those races with tests and verified the database rules so one account can never read or change another’s row.</p></section></div><ul class="case-results" aria-label="Results"><li>192 automated tests across 37 files</li><li>English, Spanish and Burmese</li><li>Works offline, with saved data clearly labelled</li><li>104 commits since September 2026</li></ul><ul class="case-stack" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Vite</li><li>Leaflet</li><li>MapLibre</li><li>Supabase</li><li>Cloudflare Workers</li></ul><div class="panel-links"><a class="button primary" href="https://employeeshuttlelax.com/" target="_blank" rel="noopener noreferrer">Visit live site <span>↗</span></a><a class="button secondary" href="https://github.com/normanlinn/LAXCommute" target="_blank" rel="noopener noreferrer">View source</a></div></article>
-<article class="case-study reveal" id="case-yay"><span class="gate-tag">GATE E43</span><h3>Yay Kyaw Nights</h3><p class="panel-kind">3D browser game · Multiplayer</p><p class="case-summary">A walkable 3D night fair inspired by Yangon’s Yay Kyaw.</p><figure class="case-media"><video class="project-preview case-clip" src="assets/clip-yay.mp4" poster="assets/work-yaykyaw-desktop.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Yay Kyaw Nights: a short silent recording of the live site"></video></figure><div class="case-sections"><section><h4>The problem</h4><p>Yangon’s night fairs are lanterns, snack carts, rides and crowds of families. I wanted to put that feeling in a browser, so anyone can walk through it from anywhere.</p></section><section><h4>What I built</h4><p>A Three.js world with fourteen zones and first-person rides, a character creator with Myanmar outfits, a crowd that speaks Burmese, and music and fireworks synthesised with the Web Audio API. Thadingyut wishes are shared through a small Vercel API backed by Upstash Redis.</p></section><section><h4>The hard part</h4><p>Multiplayer without a game server. Players connect browser to browser over WebRTC with PeerJS. One player relays positions and chat for the fair, and if they leave, another takes over within a few seconds.</p></section></div><ul class="case-results" aria-label="Results"><li>14 zones, with rides from the Ferris wheel to a mini train</li><li>Up to 12 players share a public fair</li><li>Every sound is synthesised: no audio files</li></ul><ul class="case-stack" aria-label="Built with"><li>TypeScript</li><li>Three.js</li><li>WebRTC (PeerJS)</li><li>Web Audio API</li><li>Upstash Redis</li><li>Vercel</li></ul><div class="panel-links"><a class="button primary" href="https://yaykyawfair.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site <span>↗</span></a><a class="button secondary" href="https://github.com/normanlinn/yaykyawfair" target="_blank" rel="noopener noreferrer">View source</a></div></article>
-<article class="case-study reveal" id="case-tea"><span class="gate-tag">GATE E44</span><h3>Burman Tea</h3><p class="panel-kind">Shop website · Ordering and staff tools</p><p class="case-summary">A storefront and staff workspace for a Burmese tea shop in Westwood, Los Angeles.</p><figure class="case-media"><video class="project-preview case-clip" src="assets/clip-tea.mp4" poster="assets/work-tea-desktop.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Burman Tea: a short silent recording of the live site"></video></figure><div class="case-sections"><section><h4>The problem</h4><p>A Burmese milk tea and matcha shop needed a website that works for customers and for the people behind the counter, in English and Burmese.</p></section><section><h4>What I built</h4><p>A mobile-first Next.js storefront with the menu, pickup hours, directions and a bag-and-checkout flow, plus a staff workspace where the owner manages orders, the menu, photos, promotions and staff roles.</p></section><section><h4>The hard part</h4><p>Trust. Prices are calculated on the server from the current menu, so nobody can change a price in the browser, and every staff request is checked against that person’s role on the server, backed by row-level security in the database.</p></section></div><ul class="case-results" aria-label="Results"><li>Owner, manager and staff roles, checked on the server</li><li>English and Burmese</li><li>Card payments built and ready to switch on</li></ul><ul class="case-stack" aria-label="Built with"><li>Next.js</li><li>TypeScript</li><li>React</li><li>Supabase</li><li>Stripe</li><li>Framer Motion</li></ul><div class="panel-links"><a class="button primary" href="https://burmantea.vercel.app/" target="_blank" rel="noopener noreferrer">Visit live site <span>↗</span></a></div></article>
-<article class="case-study reveal" id="case-calc"><span class="gate-tag">GATE E45</span><h3>Derivatives Field Guide</h3><p class="panel-kind">Learning tool · Next.js</p><p class="case-summary">An interactive calculus study site that grew with my Math 190 class.</p><figure class="case-media"><video class="project-preview case-clip" src="assets/clip-calc.mp4" poster="assets/work-calc-desktop.jpg" width="1440" height="900" muted loop playsinline preload="none" aria-label="Derivatives Field Guide: a short silent recording of the live site"></video></figure><div class="case-sections"><section><h4>The problem</h4><p>Math 190 moves fast: derivative rules, curve sketching, optimisation and integrals in one semester. I wanted one place to see why each rule works, and to practise before every quiz.</p></section><section><h4>What I built</h4><p>A static Next.js site that grew with the course. Each textbook section has the idea, a graph you can drag, worked examples and practice with hints and full solutions, alongside practice quizzes, a practice final and a cheat sheet. Math is rendered at build time with KaTeX, and optional sign-in syncs progress across devices.</p></section><section><h4>The hard part</h4><p>Making the math work on a phone: keeping wide equations from pushing the page sideways, and making the canvas graphs follow a finger as well as a mouse while staying sharp on high-density screens.</p></section></div><ul class="case-results" aria-label="Results"><li>23 textbook sections, from §2.8 to §5.5</li><li>Practice quizzes for Quizzes 3–5 and a practice final</li><li>Progress syncs across devices with optional sign-in</li></ul><ul class="case-stack" aria-label="Built with"><li>Next.js</li><li>TypeScript</li><li>React</li><li>KaTeX</li><li>Motion</li><li>Firebase</li></ul><div class="panel-links"><a class="button primary" href="https://normanlinn.github.io/calculus-study-site/" target="_blank" rel="noopener noreferrer">Visit live site <span>↗</span></a><a class="button secondary" href="https://github.com/normanlinn/calculus-study-site" target="_blank" rel="noopener noreferrer">View source</a></div></article>
+<section aria-labelledby="kit-title">
+  <div class="wrap"><p class="eyebrow">Carry-on</p><h2 id="kit-title">What’s in my <em>bag.</em></h2></div>
+  <div class="marquee"><ul><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>Three.js</li><li>HTML & CSS</li><li>Framer Motion</li><li>Supabase</li><li>Cloudflare Workers</li><li>Git & GitHub</li><li>Figma</li><li>Accessibility</li></ul><ul aria-hidden="true"><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>Three.js</li><li>HTML & CSS</li><li>Framer Motion</li><li>Supabase</li><li>Cloudflare Workers</li><li>Git & GitHub</li><li>Figma</li><li>Accessibility</li></ul></div>
 </section>
 
-<section class="about reveal" id="about" aria-labelledby="about-title">
-  <img src="assets/zaw-id-upright.webp" alt="Zaw Lin Naing" width="650" height="589" loading="lazy">
-  <div>
-    <h2 class="section-title" id="about-title">Before code, I worked the airport.</h2>
-    <p>Airport work is full of changing plans and people who need a clear next step. That shapes how I build: notice the friction, keep the important things obvious, and keep improving. LAXCommute started from my own commute between an employee lot and the terminals.</p>
-    <p>Now I study at El Camino College and ship apps that real coworkers, shop owners and classmates use.</p>
+<section class="wrap about" id="about" aria-labelledby="about-title">
+  <div class="id-card reveal" aria-hidden="true">
+    <p class="id-head"><span>Airport ID</span><span>LAX · Crew</span></p>
+    <div class="id-body">
+      <img src="assets/zaw-id-upright.webp" alt="" width="650" height="589" loading="lazy">
+      <dl>
+        <div><dt>Name</dt><dd>Zaw Lin Naing</dd></div>
+        <div><dt>Role</dt><dd>Developer</dd></div>
+        <div><dt>Base</dt><dd>Los Angeles, CA</dd></div>
+        <div><dt>School</dt><dd>El Camino College</dd></div>
+      </dl>
+    </div>
+    <span class="barcode" aria-hidden="true"></span>
+  </div>
+  <div class="about-copy reveal">
+    <p class="eyebrow">About</p>
+    <h2 id="about-title">Before code, I <em>worked the airport.</em></h2>
+    <p>Airport work is full of <strong>changing plans and people who need a clear next step</strong>. That shapes how I build: notice the friction, keep the important things obvious, and keep improving. LAXCommute started from my own commute between an employee lot and the terminals.</p>
+    <p>Now I study at <strong>El Camino College</strong> and ship apps that real coworkers, shop owners and classmates use.</p>
+    <ol class="timeline">
+      <li><b>LAX</b>Helping travellers</li>
+      <li><b>El Camino</b>Studying</li>
+      <li class="now"><b>Now</b>Shipping real apps</li>
+    </ol>
   </div>
 </section>
 
-<section class="contact reveal" id="contact" aria-labelledby="contact-title">
-  <h2 class="section-title" id="contact-title">Have a project in mind?</h2>
-  <p>The quickest way to reach me is email. I usually reply within a day.</p>
-  <p class="contact-email"><a href="mailto:mrzawlinnaing1001@gmail.com">mrzawlinnaing1001@gmail.com</a></p>
-  <div class="actions"><a class="btn btn-primary" href="mailto:mrzawlinnaing1001@gmail.com">Email me</a><a class="btn" href="terminal/">Take the 3D airport tour</a></div>
+<section class="wrap" aria-labelledby="writing-title">
+  <p class="eyebrow">Writing</p>
+  <a class="note reveal" href="notes/laxcommute/">
+    <span><span class="note-title" id="writing-title">How I built a live LAX shuttle tracker</span><span class="note-sub">From my own commute between an employee lot and the terminals to an app my coworkers use.</span></span>
+    <span class="note-arrow" aria-hidden="true">→</span>
+  </a>
+</section>
+
+<section class="wrap contact" id="contact" aria-labelledby="contact-title">
+  <div class="final reveal">
+    <svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+    <p class="eyebrow">Final call</p>
+    <h2 id="contact-title">Have a project <em>in mind?</em></h2>
+    <p>The quickest way to reach me is email. I usually reply within a day.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:mrzawlinnaing1001@gmail.com">Email me <span aria-hidden="true">→</span></a>
+      <button class="copy" type="button" data-copy="mrzawlinnaing1001@gmail.com"><span>mrzawlinnaing1001@gmail.com</span><span class="copy-state" aria-live="polite">Copy</span></button>
+      <a class="btn" href="terminal/">Take the 3D airport tour <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
 </section>
 </main>
-<footer class="site-footer"><span>© 2026 Zaw Lin Naing · Los Angeles</span><span><a href="terminal/">Take the 3D airport tour</a> · <a href="https://github.com/normanlinn" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/zawlinnaing" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></footer>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Zaw Lin Naing · Built in Los Angeles</span>
+    <nav aria-label="Elsewhere"><a href="https://github.com/normanlinn" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/zawlinnaing" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#main">Back to top ↑</a></nav>
+  </div>
+</footer>
+<div class="peek" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>
 </body>
 </html>

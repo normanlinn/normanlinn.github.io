@@ -2,7 +2,6 @@
 // address (/quick/, now a redirect) and articles (/notes/…). build.mjs imports this file with
 // Node's TypeScript support and writes the HTML.
 import type { Project } from './projects.ts';
-import { caseStudyMarkup } from './case-study.ts';
 
 const SITE = 'https://normanlinn.github.io/';
 const EMAIL = 'mrzawlinnaing1001@gmail.com';
@@ -36,9 +35,8 @@ type Page = {
   jsonLd: object;
 };
 
-/** Shared document shell for the home page and articles. */
-export function pageShell(page: Page): string {
-  const home = page.root || './';
+/** The <head> shared by every plain page: security policy, SEO, social cards and structured data. */
+function documentHead(page: Page, assets: { css: string; js: string; preload: string[] }): string {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -61,11 +59,17 @@ export function pageShell(page: Page): string {
 <meta property="og:image" content="${SITE}assets/social-terminal.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${page.root}assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${page.root}assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${page.root}home.css">
+${assets.preload.map(font => `<link rel="preload" href="${page.root}assets/${font}" as="font" type="font/woff2" crossorigin>`).join('\n')}
+<link rel="stylesheet" href="${page.root}${assets.css}">
 <script type="application/ld+json">${JSON.stringify(page.jsonLd).replace(/</g, '\\u003c')}</script>
-<script src="${page.root}home.js" defer></script>
-</head>
+<script src="${page.root}${assets.js}" defer></script>
+</head>`;
+}
+
+/** Document shell for articles (the home page has its own departures-board layout). */
+export function pageShell(page: Page): string {
+  const home = page.root || './';
+  return `${documentHead(page, { css: 'home.css', js: 'home.js', preload: ['instrument-sans.woff2'] })}
 <body>
 <div class="spotlight" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -110,65 +114,234 @@ function personJsonLd(projects: Project[]) {
   };
 }
 
-const tile = (p: Project, size: string) => `
-    <a class="tile tile-project ${size} reveal" href="#case-${p.id}">
-      <video class="tile-clip" src="assets/${p.clip}" poster="assets/${p.image}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <span class="tile-arrow" aria-hidden="true">→</span>
-      <span class="tile-caption"><strong>${p.name}</strong><span>${p.kind}</span></span>
-    </a>`;
+/** Departures-board extras for each project: a flight time, seat and a two-stop route. */
+const boarding: Record<
+  Project['id'],
+  { time: string; seat: string; dest: string; route: [string, string, string, string] }
+> = {
+  lax: {
+    time: '09:42',
+    seat: '1A',
+    dest: 'Live shuttle arrivals for LAX staff',
+    route: ['LOT', 'Employee', 'TBIT', 'Terminals'],
+  },
+  yay: {
+    time: '21:15',
+    seat: '2C',
+    dest: 'A Yangon night fair in your browser',
+    route: ['LAX', 'Los Angeles', 'RGN', 'Yangon'],
+  },
+  tea: {
+    time: '11:30',
+    seat: '3F',
+    dest: 'A Westwood tea shop, online',
+    route: ['CART', 'Customer', 'WWD', 'Westwood'],
+  },
+  calc: {
+    time: '14:05',
+    seat: '4B',
+    dest: 'Math 190, made draggable',
+    route: ['§2.8', 'Start', '§5.5', 'Final'],
+  },
+};
+
+const plane = `<svg class="plane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>`;
+const barcode = `<span class="barcode" aria-hidden="true"></span>`;
+
+const departureRow = (p: Project, i: number) => {
+  const b = boarding[p.id];
+  return `
+      <a class="dep-row" href="#case-${p.id}" data-clip="assets/${p.clip}">
+        <span class="dep-time">${b.time}</span>
+        <span class="dep-flight">${p.name}<small>ZL 04${i + 2} · ${p.kind}</small></span>
+        <span class="dep-dest">${b.dest}</span>
+        <span class="dep-gate">${p.gate}</span>
+        <span class="dep-status"><span class="badge live">Live</span></span>
+        <span class="dep-arrow" aria-hidden="true">→</span>
+      </a>`;
+};
+
+const boardingPass = (p: Project) => {
+  const b = boarding[p.id];
+  const [from, fromName, to, toName] = b.route;
+  const sections: [string, string][] = [
+    ['The problem', p.problem],
+    ['What I built', p.built],
+    ['The hard part', p.hardest],
+  ];
+  return `
+  <article class="pass reveal" id="case-${p.id}" aria-labelledby="case-${p.id}-title">
+    <div class="pass-main">
+      <div class="pass-top">
+        <div>
+          <h3 id="case-${p.id}-title">${p.name}</h3>
+          <p class="pass-kind">${p.kind}</p>
+        </div>
+        <div class="route" aria-hidden="true">
+          <span><b>${from}</b>${fromName}</span><i></i>${plane}<i></i><span><b>${to}</b>${toName}</span>
+        </div>
+      </div>
+      <p class="pass-summary">${p.summary}</p>
+      <div class="pass-media">
+        <video class="pass-clip" src="assets/${p.clip}" poster="assets/${p.image}" muted loop playsinline preload="none" aria-label="${p.name} in use"></video>
+      </div>
+      <div class="pass-tabs" data-tabs>
+        <div class="tablist" role="tablist" aria-label="${p.name} case study" hidden>
+          ${sections.map(([title], i) => `<button type="button" role="tab" id="tab-${p.id}-${i}" aria-controls="panel-${p.id}-${i}">${title}</button>`).join('')}
+        </div>
+        ${sections
+          .map(
+            ([title, text], i) =>
+              `<section class="pass-panel" role="tabpanel" id="panel-${p.id}-${i}" aria-labelledby="tab-${p.id}-${i}"><h4>${title}</h4><p>${text}</p></section>`,
+          )
+          .join('\n        ')}
+      </div>
+    </div>
+    <aside class="pass-stub" aria-label="${p.name} details">
+      <div class="field"><span>Gate · Seat</span><b class="gate-seat">${p.gate} · ${b.seat}</b></div>
+      <div class="field"><span>Highlights</span><ul>${p.results.map(r => `<li>${r}</li>`).join('')}</ul></div>
+      <div class="field"><span>Built with</span><ul class="chips">${p.stack.map(s => `<li>${s}</li>`).join('')}</ul></div>
+      <div class="stub-links">
+        <a class="stub-go" href="${p.url}" ${external}>Visit live site <span aria-hidden="true">↗</span></a>
+        ${p.source ? `<a href="${p.source}" ${external}>View source <span aria-hidden="true">↗</span></a>` : ''}
+      </div>
+      ${barcode}
+    </aside>
+  </article>`;
+};
 
 export function renderHome(projects: Project[]): string {
-  const [lax, yay, tea, calc] = projects;
-  const chips = skills.map(s => `<li>${s}</li>`).join('');
+  const tags = skills.map(s => `<li>${s}</li>`).join('');
   const body = `
-<section class="hero" aria-labelledby="intro">
-  <div class="hero-me">
-    <img class="avatar" src="assets/zaw-id-upright.webp" alt="Zaw Lin Naing" width="650" height="589">
-    <p class="available"><span aria-hidden="true"></span>Available for remote or part-time work</p>
+<div class="progress" aria-hidden="true"><span></span>${plane}</div>
+<div class="runway" aria-hidden="true"></div>
+<div class="spotlight" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="./" aria-label="Zaw Lin Naing, home">zaw<span>.</span> <b>LAX</b></a>
+    <p class="clock" aria-label="Local time in Los Angeles">Los Angeles <time id="clock">--:--</time></p>
+    <nav aria-label="Pages">
+      <a href="#work" data-spy>Work</a>
+      <a class="nav-optional" href="#about" data-spy>About</a>
+      <a class="nav-optional" href="notes/laxcommute/">Writing</a>
+      <a href="terminal/">3D tour <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#contact" data-spy>Contact</a>
+    </nav>
   </div>
-  <h1 id="intro">I build web apps <span>people actually use.</span></h1>
-  <p class="lead">I’m Zaw Lin Naing, a TypeScript developer in Los Angeles. I used to help travellers at LAX; now I build things for them, from a live shuttle tracker to a multiplayer 3D night fair.</p>
-  <div class="actions">
-    <a class="btn btn-primary" href="mailto:${EMAIL}">Email me</a>
-    <a class="btn" href="assets/zaw-lin-naing-resume.pdf" target="_blank" rel="noopener">Résumé</a>
-    <a class="btn" href="${GITHUB}" ${external}>GitHub</a>
-    <a class="btn" href="${LINKEDIN}" ${external}>LinkedIn</a>
+</header>
+
+<main id="main">
+<section class="wrap hero" aria-labelledby="intro">
+  <p class="status"><img src="assets/zaw-id-upright.webp" alt="" width="650" height="589"><span class="dot" aria-hidden="true"></span>Now boarding · open to remote &amp; part-time work</p>
+  <h1 id="intro" class="board" aria-label="I build web apps people actually use.">
+    <span class="board-row" data-text="I BUILD WEB APPS" aria-hidden="true">I build web apps</span>
+    <span class="board-row accent" data-text="PEOPLE ACTUALLY" aria-hidden="true">people actually</span>
+    <span class="board-row accent" data-text="USE." aria-hidden="true">use.</span>
+  </h1>
+  <div class="hero-sub">
+    <p class="lede">I’m <strong>Zaw Lin Naing</strong>, a TypeScript developer in Los Angeles. I used to help travellers at <strong>LAX</strong>; now I build things for them, from a live shuttle tracker to a multiplayer <em>3D night fair</em>.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:${EMAIL}">Email me <span aria-hidden="true">→</span></a>
+      <a class="btn" href="assets/zaw-lin-naing-resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <a class="btn" href="${GITHUB}" ${external}>GitHub</a>
+      <a class="btn" href="${LINKEDIN}" ${external}>LinkedIn</a>
+    </div>
+  </div>
+  <dl class="stats">
+    <div><dt>Apps shipped &amp; live</dt><dd data-count="${projects.length}">${projects.length}</dd></div>
+    <div><dt>Tests on LAXCommute</dt><dd data-count="192">192</dd></div>
+    <div><dt>Languages supported</dt><dd data-count="3">3</dd></div>
+    <div><dt>Players per 3D fair</dt><dd data-count="12">12</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" id="work" aria-labelledby="work-title">
+  <p class="eyebrow">Selected work</p>
+  <h2 id="work-title">Departures. <em>Pick a gate.</em></h2>
+  <div class="departures reveal">
+    <div class="dep-top"><p class="dep-title">${plane} Departures</p><p class="dep-date" id="board-date">Terminal Zaw</p></div>
+    <div class="dep-head" aria-hidden="true"><span>Time</span><span>Flight</span><span>Destination</span><span>Gate</span><span>Status</span><span></span></div>
+    ${projects.map(departureRow).join('')}
+      <a class="dep-row dep-open" href="#contact">
+        <span class="dep-time">--:--</span>
+        <span class="dep-flight">Your project<small>ZL 04${projects.length + 2} · To be scheduled</small></span>
+        <span class="dep-dest">Wherever you need to go</span>
+        <span class="dep-gate">E4${projects.length + 2}</span>
+        <span class="dep-status"><span class="badge">Boarding</span></span>
+        <span class="dep-arrow" aria-hidden="true">→</span>
+      </a>
   </div>
 </section>
 
-<section class="bento" id="work" aria-label="Selected work">
-  ${tile(lax, 'tile-lax')}
-  ${tile(yay, 'tile-yay')}
-  <a class="tile tile-place reveal" href="#about"><img class="tile-photo" src="assets/zaw-id-upright.webp" alt="" width="650" height="589" loading="lazy"><span class="tile-me"><span class="tile-label">Hi, I’m Zaw</span><span class="tile-big">Los Angeles</span></span></a>
-  ${tile(tea, 'tile-tea')}
-  ${tile(calc, 'tile-calc')}
-  <div class="tile tile-stack reveal"><span class="tile-label">Toolkit</span>
-    <div class="marquee"><ul>${chips}</ul><ul aria-hidden="true">${chips}</ul></div></div>
-  <a class="tile tile-writing reveal" href="notes/laxcommute/"><span class="tile-label">Writing</span><span class="tile-mid">How I built a live LAX shuttle tracker →</span></a>
-  <a class="tile tile-mail reveal" href="mailto:${EMAIL}"><span class="tile-label">Say hi</span><span class="tile-big">Email →</span></a>
+<section class="wrap passes" aria-label="Case studies">
+  ${projects.map(boardingPass).join('\n')}
 </section>
 
-<section class="cases" aria-labelledby="cases-title">
-  <h2 class="section-title reveal" id="cases-title">Selected work</h2>
-  ${projects.map(p => caseStudyMarkup(p, 'assets/', 3).replace('class="case-study"', 'class="case-study reveal"')).join('\n')}
+<section aria-labelledby="kit-title">
+  <div class="wrap"><p class="eyebrow">Carry-on</p><h2 id="kit-title">What’s in my <em>bag.</em></h2></div>
+  <div class="marquee"><ul>${tags}</ul><ul aria-hidden="true">${tags}</ul></div>
 </section>
 
-<section class="about reveal" id="about" aria-labelledby="about-title">
-  <img src="assets/zaw-id-upright.webp" alt="Zaw Lin Naing" width="650" height="589" loading="lazy">
-  <div>
-    <h2 class="section-title" id="about-title">Before code, I worked the airport.</h2>
-    <p>Airport work is full of changing plans and people who need a clear next step. That shapes how I build: notice the friction, keep the important things obvious, and keep improving. LAXCommute started from my own commute between an employee lot and the terminals.</p>
-    <p>Now I study at El Camino College and ship apps that real coworkers, shop owners and classmates use.</p>
+<section class="wrap about" id="about" aria-labelledby="about-title">
+  <div class="id-card reveal" aria-hidden="true">
+    <p class="id-head"><span>Airport ID</span><span>LAX · Crew</span></p>
+    <div class="id-body">
+      <img src="assets/zaw-id-upright.webp" alt="" width="650" height="589" loading="lazy">
+      <dl>
+        <div><dt>Name</dt><dd>Zaw Lin Naing</dd></div>
+        <div><dt>Role</dt><dd>Developer</dd></div>
+        <div><dt>Base</dt><dd>Los Angeles, CA</dd></div>
+        <div><dt>School</dt><dd>El Camino College</dd></div>
+      </dl>
+    </div>
+    ${barcode}
+  </div>
+  <div class="about-copy reveal">
+    <p class="eyebrow">About</p>
+    <h2 id="about-title">Before code, I <em>worked the airport.</em></h2>
+    <p>Airport work is full of <strong>changing plans and people who need a clear next step</strong>. That shapes how I build: notice the friction, keep the important things obvious, and keep improving. LAXCommute started from my own commute between an employee lot and the terminals.</p>
+    <p>Now I study at <strong>El Camino College</strong> and ship apps that real coworkers, shop owners and classmates use.</p>
+    <ol class="timeline">
+      <li><b>LAX</b>Helping travellers</li>
+      <li><b>El Camino</b>Studying</li>
+      <li class="now"><b>Now</b>Shipping real apps</li>
+    </ol>
   </div>
 </section>
 
-<section class="contact reveal" id="contact" aria-labelledby="contact-title">
-  <h2 class="section-title" id="contact-title">Have a project in mind?</h2>
-  <p>The quickest way to reach me is email. I usually reply within a day.</p>
-  <p class="contact-email"><a href="mailto:${EMAIL}">${EMAIL}</a></p>
-  <div class="actions"><a class="btn btn-primary" href="mailto:${EMAIL}">Email me</a><a class="btn" href="terminal/">Take the 3D airport tour</a></div>
-</section>`;
-  return pageShell({
+<section class="wrap" aria-labelledby="writing-title">
+  <p class="eyebrow">Writing</p>
+  <a class="note reveal" href="notes/laxcommute/">
+    <span><span class="note-title" id="writing-title">How I built a live LAX shuttle tracker</span><span class="note-sub">From my own commute between an employee lot and the terminals to an app my coworkers use.</span></span>
+    <span class="note-arrow" aria-hidden="true">→</span>
+  </a>
+</section>
+
+<section class="wrap contact" id="contact" aria-labelledby="contact-title">
+  <div class="final reveal">
+    ${plane}
+    <p class="eyebrow">Final call</p>
+    <h2 id="contact-title">Have a project <em>in mind?</em></h2>
+    <p>The quickest way to reach me is email. I usually reply within a day.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:${EMAIL}">Email me <span aria-hidden="true">→</span></a>
+      <button class="copy" type="button" data-copy="${EMAIL}"><span>${EMAIL}</span><span class="copy-state" aria-live="polite">Copy</span></button>
+      <a class="btn" href="terminal/">Take the 3D airport tour <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Zaw Lin Naing · Built in Los Angeles</span>
+    <nav aria-label="Elsewhere"><a href="${GITHUB}" ${external}>GitHub</a><a href="${LINKEDIN}" ${external}>LinkedIn</a><a href="#main">Back to top ↑</a></nav>
+  </div>
+</footer>
+<div class="peek" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>`;
+  const page: Page = {
     path: '',
     title: 'Zaw Lin Naing · Software developer in Los Angeles',
     description:
@@ -187,7 +360,17 @@ export function renderHome(projects: Project[]): string {
         },
       ],
     },
-  });
+  };
+  return `${documentHead(page, {
+    css: 'board.css',
+    js: 'board.js',
+    preload: ['instrument-sans.woff2', 'instrument-serif-italic.woff2'],
+  })}
+<body>
+${body}
+</body>
+</html>
+`;
 }
 
 /**

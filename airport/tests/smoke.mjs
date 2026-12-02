@@ -220,18 +220,18 @@ try {
     const response = await plain.goto(new URL(path, base + '/').href, { waitUntil: 'networkidle' });
     assert.equal(response.status(), 200, `${path} did not load`);
     if (path === '') {
-      assert.equal(await plain.locator('.case-study').count(), 4, 'Home page should show four case studies');
+      assert.equal(await plain.locator('.pass').count(), 4, 'Home page should show four case studies');
       for (const id of ['lax', 'yay', 'tea', 'calc'])
         assert.equal(
-          await plain.locator(`#case-${id} .case-sections section`).count(),
+          await plain.locator(`#case-${id} .pass-panel`).count(),
           3,
           `Case study ${id} should have problem, build and hard-part sections`,
         );
       assert.ok(await plain.locator('a[href^="mailto:"]').count(), 'Home page has no email link');
       assert.equal(
-        await plain.locator('.bento a.tile-project').count(),
+        await plain.locator('.departures a.dep-row[data-clip]').count(),
         4,
-        'Home page should have four project tiles',
+        'Home page should list four projects on the departures board',
       );
       assert.equal(
         (await plain.locator('a[href="terminal/"]').count()) > 0,
@@ -241,7 +241,7 @@ try {
     }
     const media = await plain.evaluate(() =>
       [...document.querySelectorAll('video')]
-        .flatMap(v => [v.src, v.poster])
+        .flatMap(v => [v.src, v.poster].filter(Boolean))
         .concat([...document.images].map(i => i.src)),
     );
     for (const url of media) {
