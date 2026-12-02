@@ -3221,3 +3221,27 @@ dialog.is-closing::backdrop {
     grid-column: 3;
   }
 }
+
+/* Shorter laptop windows: tighten the project-gates card so all four gates stay inside the card,
+   clear of the bottom bar, without scrolling inside it. */
+@media (min-width: 701px) and (max-height: 820px) {
+  #projects .station-card .eyebrow {
+    margin-bottom: 12px;
+  }
+  #projects .station-card h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+  #projects .station-description {
+    margin: 12px 0;
+    line-height: 1.6;
+  }
+  #projects .gate-list {
+    margin-top: 10px;
+    gap: 5px;
+  }
+  #projects .gate-list button {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+}
