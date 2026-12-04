@@ -215,6 +215,7 @@ export function renderHome(projects: Project[]): string {
   const body = `
 <div class="progress" aria-hidden="true"><span></span>${plane}</div>
 <div class="runway" aria-hidden="true"></div>
+<canvas class="sky" aria-hidden="true"></canvas>
 <div class="spotlight" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
