@@ -33,7 +33,13 @@ type Page = {
   root: string;
   body: string;
   jsonLd: object;
+  /** Open Graph type: "website" (default) or "article" with its publish date. */
+  article?: { published: string; modified?: string };
 };
+
+const SOCIAL_IMAGE = SITE + 'assets/social-terminal.png';
+const SOCIAL_ALT = 'Zaw Lin Naing, software developer in Los Angeles. From aviation to software.';
+const escapeAttr = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 /** The <head> shared by every plain page: security policy, SEO, social cards and structured data. */
 function documentHead(page: Page, assets: { css: string; js: string; preload: string[] }): string {
@@ -44,21 +50,45 @@ function documentHead(page: Page, assets: { css: string; js: string; preload: st
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${page.title}</title>
-<meta name="description" content="${page.description}">
+<meta name="description" content="${escapeAttr(page.description)}">
 <meta name="author" content="Zaw Lin Naing">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
+<meta name="google-site-verification" content="OwUtsUp5i8lwEPnS8bTrKr-U6yfh3j8ZraEJ9jG6bfM">
 <link rel="canonical" href="${SITE}${page.path}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${page.article ? 'article' : 'website'}">
 <meta property="og:site_name" content="Zaw Lin Naing">
-<meta property="og:title" content="${page.title}">
-<meta property="og:description" content="${page.description}">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="${escapeAttr(page.title)}">
+<meta property="og:description" content="${escapeAttr(page.description)}">
 <meta property="og:url" content="${SITE}${page.path}">
-<meta property="og:image" content="${SITE}assets/social-terminal.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${SOCIAL_IMAGE}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${SOCIAL_ALT}">
+${
+  page.article
+    ? `<meta property="article:author" content="${SITE}">
+<meta property="article:published_time" content="${page.article.published}">
+<meta property="article:modified_time" content="${page.article.modified ?? page.article.published}">
+`
+    : ''
+}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escapeAttr(page.title)}">
+<meta name="twitter:description" content="${escapeAttr(page.description)}">
+<meta name="twitter:image" content="${SOCIAL_IMAGE}">
+<meta name="twitter:image:alt" content="${SOCIAL_ALT}">
 <link rel="icon" href="${page.root}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${page.root}assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="${page.root}assets/apple-touch-icon.png">
+<link rel="manifest" href="${page.root}site.webmanifest">
+<link rel="sitemap" type="application/xml" href="${page.root}sitemap.xml">
+<link rel="alternate" type="text/markdown" title="About Zaw Lin Naing, for AI assistants" href="${page.root}llms.txt">
+<link rel="me" href="${GITHUB}">
+<link rel="me" href="${LINKEDIN}">
 ${assets.preload.map(font => `<link rel="preload" href="${page.root}assets/${font}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${page.root}${assets.css}">
 <script type="application/ld+json">${JSON.stringify(page.jsonLd).replace(/</g, '\\u003c')}</script>
@@ -98,6 +128,8 @@ function personJsonLd(projects: Project[]) {
     name: 'Zaw Lin Naing',
     alternateName: 'Norman Linn',
     jobTitle: 'Software developer',
+    description:
+      'Software developer in Los Angeles building TypeScript web apps, with a background in aviation customer service at LAX.',
     url: SITE,
     email: 'mailto:' + EMAIL,
     image: SITE + 'assets/zaw-id-upright.webp',
@@ -105,12 +137,50 @@ function personJsonLd(projects: Project[]) {
     affiliation: { '@type': 'CollegeOrUniversity', name: 'El Camino College' },
     knowsAbout: skills,
     sameAs: [GITHUB, LINKEDIN],
-    workExample: projects.map(p => ({
-      '@type': 'CreativeWork',
-      name: p.name,
-      url: p.url,
-      description: p.summary,
+    workExample: projects.map(p => ({ '@id': p.url })),
+  };
+}
+
+/** Each project as the schema.org type that fits it best, credited to the person. */
+const projectTypes: Record<Project['id'], object> = {
+  lax: { '@type': 'WebApplication', applicationCategory: 'TravelApplication', operatingSystem: 'Any (web browser)' },
+  yay: { '@type': 'VideoGame', gamePlatform: 'Web browser', playMode: 'MultiPlayer' },
+  tea: { '@type': 'WebSite' },
+  calc: { '@type': 'WebApplication', applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)' },
+};
+
+function projectsJsonLd(projects: Project[]) {
+  return {
+    '@type': 'ItemList',
+    '@id': SITE + '#work',
+    name: 'Projects by Zaw Lin Naing',
+    itemListElement: projects.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        ...projectTypes[p.id],
+        '@id': p.url,
+        name: p.name,
+        url: p.url,
+        description: p.summary,
+        image: SITE + 'assets/' + p.image,
+        keywords: p.stack.join(', '),
+        creator: { '@id': SITE + '#person' },
+        ...(p.source ? { codeRepository: p.source } : {}),
+      },
     })),
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    '@type': 'WebSite',
+    '@id': SITE + '#website',
+    url: SITE,
+    name: 'Zaw Lin Naing',
+    alternateName: ['Norman Linn', 'Zaw Lin Naing portfolio'],
+    inLanguage: 'en',
+    publisher: { '@id': SITE + '#person' },
   };
 }
 
@@ -289,7 +359,7 @@ export function renderHome(projects: Project[]): string {
   <div class="id-card reveal" aria-hidden="true">
     <p class="id-head"><span>Airport ID</span><span>LAX · Crew</span></p>
     <div class="id-body">
-      <img src="assets/zaw-id-upright.webp" alt="" width="650" height="589" loading="lazy">
+      <img src="assets/zaw-id-upright.webp" alt="Zaw Lin Naing" width="650" height="589" loading="lazy">
       <dl>
         <div><dt>Name</dt><dd>Zaw Lin Naing</dd></div>
         <div><dt>Role</dt><dd>Developer</dd></div>
@@ -344,21 +414,27 @@ export function renderHome(projects: Project[]): string {
 <div class="peek" aria-hidden="true"><video muted loop playsinline preload="none"></video></div>`;
   const page: Page = {
     path: '',
-    title: 'Zaw Lin Naing · Software developer in Los Angeles',
+    title: 'Zaw Lin Naing · TypeScript & React Developer in Los Angeles',
     description:
-      'Zaw Lin Naing, a TypeScript developer in Los Angeles: case studies for LAXCommute, Yay Kyaw Nights, Burman Tea and Derivatives Field Guide, plus résumé and contact.',
+      'Zaw Lin Naing is a TypeScript and React developer in Los Angeles. See LAXCommute, Yay Kyaw Nights, Burman Tea and more, plus résumé and contact.',
     root: '',
     body,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
+        websiteJsonLd(),
         personJsonLd(projects),
         {
           '@type': 'ProfilePage',
+          '@id': SITE + '#profile',
           url: SITE,
-          name: 'Zaw Lin Naing · Software developer',
+          name: 'Zaw Lin Naing · Software developer in Los Angeles',
+          isPartOf: { '@id': SITE + '#website' },
           mainEntity: { '@id': SITE + '#person' },
+          primaryImageOfPage: SOCIAL_IMAGE,
+          dateModified: '2026-12-04',
         },
+        projectsJsonLd(projects),
       ],
     },
   };
