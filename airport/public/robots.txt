@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /quick/
+Disallow: /terminal.html
+
+Sitemap: https://normanlinn.github.io/sitemap.xml

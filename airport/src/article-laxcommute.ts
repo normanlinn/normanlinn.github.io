@@ -54,17 +54,36 @@ export function renderLaxArticle(): string {
     path: 'notes/laxcommute/',
     title: 'How I built a live LAX shuttle tracker · Zaw Lin Naing',
     description:
-      'How Zaw Lin Naing built LAXCommute, a free installable app for LAX employee shuttle arrivals: a narrow Cloudflare gateway, offline-friendly PWA, three languages and race-condition fixes.',
+      'How I built LAXCommute, a free app for LAX employee shuttle arrivals: a Cloudflare gateway, an offline-friendly PWA, three languages and race-condition fixes.',
     root: '../../',
     body,
+    article: { published: '2026-11-20' },
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: 'How I built a live LAX shuttle tracker',
-      author: { '@type': 'Person', name: 'Zaw Lin Naing', url: SITE },
-      datePublished: '2026-11-20',
-      mainEntityOfPage: SITE + 'notes/laxcommute/',
-      about: { '@type': 'SoftwareApplication', name: 'LAXCommute', url: 'https://employeeshuttlelax.com/' },
+      '@graph': [
+        {
+          '@type': 'TechArticle',
+          headline: 'How I built a live LAX shuttle tracker',
+          description:
+            'How LAXCommute, a free installable app for LAX employee shuttle arrivals, was built: a narrow Cloudflare gateway, an offline-friendly PWA, three languages and race-condition fixes.',
+          image: SITE + 'assets/work-lax-desktop.jpg',
+          author: { '@type': 'Person', '@id': SITE + '#person', name: 'Zaw Lin Naing', url: SITE },
+          publisher: { '@id': SITE + '#person' },
+          datePublished: '2026-11-20',
+          dateModified: '2026-11-20',
+          inLanguage: 'en',
+          mainEntityOfPage: SITE + 'notes/laxcommute/',
+          isPartOf: { '@id': SITE + '#website' },
+          about: { '@type': 'SoftwareApplication', name: 'LAXCommute', url: 'https://employeeshuttlelax.com/' },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+            { '@type': 'ListItem', position: 2, name: 'How I built a live LAX shuttle tracker', item: SITE + 'notes/laxcommute/' },
+          ],
+        },
+      ],
     },
   });
 }

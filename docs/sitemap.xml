@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://normanlinn.github.io/</loc><lastmod>2026-12-01</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://normanlinn.github.io/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://normanlinn.github.io/assets/zaw-id-upright.webp</image:loc></image:image>
+    <image:image><image:loc>https://normanlinn.github.io/assets/work-lax-desktop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://normanlinn.github.io/assets/work-yaykyaw-desktop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://normanlinn.github.io/assets/work-tea-desktop.jpg</image:loc></image:image>
+    <image:image><image:loc>https://normanlinn.github.io/assets/work-calc-desktop.jpg</image:loc></image:image>
+  </url>
   <url><loc>https://normanlinn.github.io/terminal/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://normanlinn.github.io/assets/zaw-lin-naing-resume.pdf</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://normanlinn.github.io/notes/laxcommute/</loc><lastmod>2026-11-20</lastmod></url>
+  <url><loc>https://normanlinn.github.io/assets/zaw-lin-naing-resume.pdf</loc><lastmod>2026-11-17</lastmod></url>
 </urlset>
