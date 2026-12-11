@@ -317,16 +317,26 @@ main,
 }
 .logo {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  /* room for the italic z, which leans past its box */
+  padding: 0 4px 0 6px;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 27px;
+  font-size: 30px;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
+  color: var(--text);
 }
 .logo span {
-  color: var(--accent);
+  /* the full stop drawn as a round livery-red dot */
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 0 7px 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-size: 0;
 }
 .logo b {
   margin-left: 8px;
