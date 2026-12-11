@@ -18,6 +18,8 @@ const bundle = { bundle: true, minify: true, format: 'iife', target: 'es2022' };
 await build({ ...bundle, entryPoints: ['src/main.ts'], outfile: 'dist/terminal/terminal.js' });
 await build({ ...bundle, entryPoints: ['src/home.ts'], outfile: 'dist/home.js' });
 await build({ ...bundle, entryPoints: ['src/board.ts'], outfile: 'dist/board.js' });
+// three.js globe for the home page, loaded by board.js when its section nears the screen.
+await build({ ...bundle, entryPoints: ['src/globe.ts'], outfile: 'dist/globe.js' });
 
 const caseStudyCss = await readFile('case-study.css', 'utf8');
 await writeFile('dist/terminal/site.css', (await readFile('site.css', 'utf8')) + '\n' + caseStudyCss);

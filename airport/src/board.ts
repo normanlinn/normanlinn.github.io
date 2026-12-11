@@ -2,6 +2,8 @@
 // reveals, case-study tabs, hover previews on the board, clips that play only on screen, and the
 // copy-email button. Without this script the page still reads top to bottom with every section
 // open. Visitors who ask for reduced motion get the finished page with nothing moving.
+import { animate, inView, stagger } from 'motion';
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const root = document.documentElement;
@@ -178,12 +180,40 @@ function caseTabs() {
     if (!list || !tabs.length) return;
     list.hidden = false;
     group.classList.add('tabs-on');
-    const select = (index: number) =>
+    // A pill that springs to the selected tab (Motion), instead of the colour jumping across.
+    const ink = document.createElement('span');
+    ink.className = 'tab-ink';
+    ink.setAttribute('aria-hidden', 'true');
+    list.prepend(ink);
+    list.classList.add('has-ink');
+    let first = true;
+    const select = (index: number) => {
       tabs.forEach((tab, i) => {
         tab.setAttribute('aria-selected', String(i === index));
         tab.tabIndex = i === index ? 0 : -1;
         panels[i].hidden = i !== index;
       });
+      const tab = tabs[index];
+      const target = { x: tab.offsetLeft, width: tab.offsetWidth };
+      if (first || reduced)
+        Object.assign(ink.style, { transform: `translateX(${target.x}px)`, width: target.width + 'px' });
+      else animate(ink, target, { type: 'spring', stiffness: 380, damping: 30 });
+      first = false;
+      if (!reduced)
+        animate(
+          panels[index],
+          { opacity: [0, 1], y: [8, 0] },
+          { type: 'spring', stiffness: 260, damping: 24 },
+        );
+    };
+    addEventListener('resize', () => {
+      const tab = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+      if (tab)
+        Object.assign(ink.style, {
+          transform: `translateX(${tab.offsetLeft}px)`,
+          width: tab.offsetWidth + 'px',
+        });
+    });
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => select(i));
       tab.addEventListener('keydown', event => {
@@ -552,9 +582,110 @@ function flightCursor() {
   requestAnimationFrame(tick);
 }
 
+// Framer-style motion (Motion, the vanilla build of Framer Motion): a spring entrance for the
+// hero, magnetic buttons, cards that tilt toward the pointer, and departures that board in turn.
+const springy = { type: 'spring', stiffness: 220, damping: 18 } as const;
+
+function heroEntrance() {
+  if (reduced) return;
+  animate(
+    '.hero .status, .hero .lede, .hero .actions .btn',
+    { opacity: [0, 1], y: [18, 0] },
+    { delay: stagger(0.07, { startDelay: 0.6 }), type: 'spring', stiffness: 120, damping: 18 },
+  );
+}
+
+function magneticButtons() {
+  if (!finePointer || reduced) return;
+  document.querySelectorAll<HTMLElement>('.btn, .nav-cta, .copy').forEach(el => {
+    el.addEventListener('pointermove', event => {
+      const r = el.getBoundingClientRect();
+      animate(
+        el,
+        {
+          x: (event.clientX - r.left - r.width / 2) * 0.25,
+          y: (event.clientY - r.top - r.height / 2) * 0.35,
+        },
+        springy,
+      );
+    });
+    el.addEventListener('pointerleave', () =>
+      animate(el, { x: 0, y: 0 }, { type: 'spring', stiffness: 300, damping: 11 }),
+    );
+  });
+}
+
+function tiltCards() {
+  if (!finePointer || reduced) return;
+  document.querySelectorAll<HTMLElement>('.pass, .id-card').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      if (card.classList.contains('reveal') && !card.classList.contains('in')) return;
+      card.style.transition = 'opacity 0.8s';
+      const r = card.getBoundingClientRect();
+      const px = (event.clientX - r.left) / r.width - 0.5;
+      const py = (event.clientY - r.top) / r.height - 0.5;
+      const strength = card.classList.contains('pass') ? 3 : 9;
+      animate(
+        card,
+        { rotateY: px * strength, rotateX: -py * strength, transformPerspective: 1200 },
+        { type: 'spring', stiffness: 150, damping: 16 },
+      );
+    });
+    card.addEventListener('pointerleave', () =>
+      animate(card, { rotateY: 0, rotateX: 0 }, { type: 'spring', stiffness: 120, damping: 12 }),
+    );
+  });
+}
+
+function boardDepartures() {
+  if (reduced) return;
+  const rows = document.querySelectorAll<HTMLElement>('.dep-row');
+  if (!rows.length) return;
+  rows.forEach(row => (row.style.opacity = '0'));
+  inView(
+    '.departures',
+    () => {
+      animate(
+        rows,
+        { opacity: [0, 1], x: [-28, 0] },
+        { delay: stagger(0.07, { startDelay: 0.15 }), type: 'spring', stiffness: 140, damping: 18 },
+      );
+    },
+    { amount: 0.15 },
+  );
+}
+
+// The Three.js globe is a separate bundle, fetched only when its section comes near the screen
+// and only where WebGL works.
+function loadGlobe() {
+  const wrap = document.querySelector<HTMLElement>('[data-globe]');
+  if (!wrap) return;
+  const probe = document.createElement('canvas');
+  if (!probe.getContext('webgl2') && !probe.getContext('webgl')) {
+    wrap.classList.add('globe-off');
+    return;
+  }
+  const observer = new IntersectionObserver(
+    entries => {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      const script = document.createElement('script');
+      script.src = wrap.dataset.globe!;
+      document.body.append(script);
+    },
+    { rootMargin: '600px 0px' },
+  );
+  observer.observe(wrap);
+}
+
 splitFlapHeadline();
 losAngelesClock();
 sky();
+heroEntrance();
+magneticButtons();
+tiltCards();
+boardDepartures();
+loadGlobe();
 flightCursor();
 scrollProgress();
 navSpy();

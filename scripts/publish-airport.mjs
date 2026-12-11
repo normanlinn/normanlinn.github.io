@@ -13,7 +13,7 @@ const hashOf = async path =>
 // Each page, and the files it links to (relative to the page) that get a content hash, so browsers
 // never pair new HTML with an old cached stylesheet or script.
 const pages = [
-  { html: 'index.html', files: ['board.css', 'board.js'] },
+  { html: 'index.html', files: ['board.css', 'board.js', 'globe.js'] },
   { html: 'terminal/index.html', files: ['site.css', 'terminal.js'] },
   {
     html: 'notes/laxcommute/index.html',
@@ -34,10 +34,6 @@ for (const directory of ['dist', 'docs']) {
     }
     await writeFile(htmlPath, html);
   }
-  await writeFile(
-    `${directory}/robots.txt`,
-    'User-agent: *\nAllow: /\n\nSitemap: https://normanlinn.github.io/sitemap.xml\n',
-  );
   await writeFile(`${directory}/.nojekyll`, '');
 }
 console.log('Prepared the home page, 3D airport tour and notes in dist/ and docs/.');
