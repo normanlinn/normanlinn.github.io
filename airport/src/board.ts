@@ -279,8 +279,8 @@ function sky() {
   const canvas = document.querySelector<HTMLCanvasElement>('.sky');
   const ctx = canvas?.getContext('2d');
   if (!canvas || !ctx) return;
-  const mint = (a: number) => `rgba(94,240,180,${a})`;
-  const ink = (a: number) => `rgba(243,241,234,${a})`;
+  const mint = (a: number) => `rgba(156,184,236,${a})`; // the sky-blue map colour
+  const ink = (a: number) => `rgba(244,239,228,${a})`;
   const mono = getComputedStyle(root).getPropertyValue('--mono') || 'monospace';
 
   const airports: Record<string, [number, number]> = {

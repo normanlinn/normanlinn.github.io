@@ -36,7 +36,8 @@ const canvas = wrap?.querySelector<HTMLCanvasElement>('canvas.globe');
 const labelLayer = wrap?.querySelector<HTMLElement>('.globe-labels');
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MINT = new Color('#5ef0b4');
+const MINT = new Color('#9cb8ec');
+const ROSE = new Color('#ef4b4f');
 const deg = Math.PI / 180;
 
 const cities = [
@@ -73,7 +74,7 @@ function start(canvas: HTMLCanvasElement, labelLayer: HTMLElement, wrap: HTMLEle
   scene.add(tilt);
 
   // A dark core hides the dots on the far side so the globe reads as solid.
-  spin.add(new Mesh(new SphereGeometry(0.985, 64, 64), new MeshBasicMaterial({ color: 0x0b0d0c })));
+  spin.add(new Mesh(new SphereGeometry(0.985, 64, 64), new MeshBasicMaterial({ color: 0x081634 })));
 
   // Fibonacci-spaced dots across the sphere
   const count = 1800;
@@ -89,7 +90,7 @@ function start(canvas: HTMLCanvasElement, labelLayer: HTMLElement, wrap: HTMLEle
   spin.add(
     new Points(
       dotGeometry,
-      new PointsMaterial({ color: 0xb4c2bb, size: 0.014, transparent: true, opacity: 0.8 }),
+      new PointsMaterial({ color: 0xd9d6cf, size: 0.014, transparent: true, opacity: 0.8 }),
     ),
   );
 
@@ -150,7 +151,7 @@ function start(canvas: HTMLCanvasElement, labelLayer: HTMLElement, wrap: HTMLEle
     const line = new Line(geometry, new LineBasicMaterial({ color: MINT, transparent: true, opacity: 0.35 }));
     const glow = new Line(
       geometry.clone(),
-      new LineBasicMaterial({ color: MINT, transparent: true, opacity: 1 }),
+      new LineBasicMaterial({ color: ROSE, transparent: true, opacity: 1 }),
     );
     spin.add(line, glow);
     return { points, glow };

@@ -54,7 +54,7 @@ function documentHead(page: Page, assets: { css: string; js: string; preload: st
 <meta name="author" content="Zaw Lin Naing">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#06122e">
 <meta name="color-scheme" content="dark">
 <meta name="google-site-verification" content="OwUtsUp5i8lwEPnS8bTrKr-U6yfh3j8ZraEJ9jG6bfM">
 <link rel="canonical" href="${SITE}${page.path}">

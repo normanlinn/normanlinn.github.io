@@ -14,20 +14,23 @@
 }
 
 :root {
-  --bg: #09090b;
-  --bg-2: #111113;
-  --panel: #151518;
-  --line: #24242a;
-  --line-2: #33333b;
-  --text: #f3f1ea;
-  --muted: #9b998f;
-  --dim: #64625c;
-  --accent: #5ef0b4;
-  --accent-rgb: 94, 240, 180;
-  --accent-hover: #8ff5cb;
-  --accent-ink: #062b1d;
-  --flap: #19191d;
-  --flap-text: #a6f7d4;
+  /* Heritage flag carrier: midnight navy, ivory, a livery red and a pale sky blue */
+  --bg: #06122e;
+  --bg-2: #0a1838;
+  --panel: #0d1c41;
+  --line: #1b2a52;
+  --line-2: #293a68;
+  --text: #f4efe4;
+  --muted: #a8afc4;
+  --dim: #6a7495;
+  --accent: #ef4b4f;
+  --accent-rgb: 239, 75, 79;
+  --accent-hover: #f46a6d;
+  --accent-ink: #fff7f0;
+  --sky: #9cb8ec;
+  --sky-rgb: 156, 184, 236;
+  --flap: #0b1a3e;
+  --flap-text: #9cb8ec;
   --radius: 22px;
   --sans: Instrument, 'Helvetica Neue', Arial, sans-serif;
   --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
@@ -133,7 +136,7 @@ em {
   left: var(--x, 50%);
   top: var(--y, 18%);
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.1), transparent 60%);
+  background: radial-gradient(circle, rgba(var(--sky-rgb), 0.08), transparent 60%);
 }
 .sky {
   position: fixed;
@@ -300,7 +303,7 @@ main,
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(9, 9, 11, 0.72);
+  background: rgba(6, 18, 46, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -745,7 +748,7 @@ h2 em {
   white-space: nowrap;
   padding: 5px 8px;
   border-radius: 6px;
-  background: rgba(9, 9, 11, 0.7);
+  background: rgba(6, 18, 46, 0.7);
   border: 1px solid var(--line);
   transition:
     color 0.2s,
@@ -806,7 +809,7 @@ h2 em {
 
 /* Departures board */
 .departures {
-  background: #070709;
+  background: #051029;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
@@ -819,7 +822,7 @@ h2 em {
   gap: 12px;
   padding: 16px 22px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(#131316, #0c0c0f);
+  background: linear-gradient(#0f1f47, #0a1736);
   font-family: var(--mono);
   text-transform: uppercase;
 }
@@ -1383,7 +1386,7 @@ h2 em {
   padding: 18px;
   border-radius: 18px;
   border: 1px solid var(--line-2);
-  background: linear-gradient(160deg, #1c1c21, #111114);
+  background: linear-gradient(160deg, #13234d, #0b1838);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
   transform: rotate(-3deg);
   transition: transform 0.4s;
