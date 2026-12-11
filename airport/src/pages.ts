@@ -459,7 +459,7 @@ export function renderHome(projects: Project[]): string {
   return `${documentHead(page, {
     css: 'board.css',
     js: 'board.js',
-    preload: ['instrument-sans.woff2', 'instrument-serif-italic.woff2'],
+    preload: ['instrument-sans.woff2'],
   })}
 <body>
 ${body}
